@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-D Renov - Plaquiste & Enduisage</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Arial',sans-serif; }
+        body { background-color:#f4f4f4; color:#333; }
+
+        /* Header */
+        header { background-color:#222; padding:30px 20px; text-align:center; color:white; }
+        .header-top { display:flex; justify-content:center; align-items:center; gap:15px; flex-wrap:wrap; }
+        .header-top img { width:90px; height:90px; border-radius:10px; object-fit:cover; border:3px solid #fff; }
+        header h1 { font-size:2.7rem; font-weight:bold; margin-left:10px; }
+        nav { margin-top:15px; }
+        nav button { background-color:#ff9800; border:none; color:white; padding:12px 20px; margin:5px; font-size:1rem; cursor:pointer; border-radius:6px; transition:0.3s; }
+        nav button:hover { background-color:#e68900; }
+
+        /* Sections */
+        section { max-width:1000px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0px 4px 15px rgba(0,0,0,0.1); }
+        .hidden { display:none; }
+        h2 { text-align:center; font-size:2rem; margin-bottom:15px; color:#222; }
+        p { font-size:1.1rem; line-height:1.6; text-align:center; }
+
+        /* Services */
+        .services { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+        .service-card { background:#fafafa; width:280px; padding:18px; border-radius:8px; box-shadow:0px 2px 8px rgba(0,0,0,0.08); transition:0.3s; text-align:center; }
+        .service-card:hover { transform:scale(1.05); box-shadow:0px 4px 12px rgba(0,0,0,0.12); }
+        .service-card h3 { margin-bottom:10px; font-size:1.4rem; color:#222; }
+        .service-card p { margin-bottom:15px; }
+        .btn { display:inline-block; background-color:#222; color:white; padding:10px 22px; border-radius:6px; text-decoration:none; font-size:1rem; }
+        .btn:hover { background-color:#444; }
+
+        /* Formulaire */
+        form input, form textarea { width:100%; padding:12px; margin-bottom:12px; border:1px solid #bbb; border-radius:6px; font-size:1rem; }
+        form button { background-color:#222; color:white; padding:12px; width:100%; border:none; border-radius:6px; font-size:1rem; cursor:pointer; }
+        form button:hover { background-color:#444; }
+        .confirmation { margin-top:15px; text-align:center; font-weight:bold; color:green; display:none; }
+
+        footer { text-align:center; padding:15px; background-color:#222; color:white; font-size:0.95rem; }
+
+        @media(max-width:768px){ .services{ flex-direction:column; align-items:center; } }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-top">
+            <img src="https://www.bing.com/th/id/OIP.yhjiAr3aOeJ041yNxCbkrAHaE8?w=245&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1" alt="Image Plaquiste G-D Renov">
+            <h1>G‑D Renov</h1>
+        </div>
+        <nav>
+            <button onclick="showSection('services')">Services</button>
+            <button onclick="showSection('about')">À Propos</button>
+            <button onclick="showSection('contact')">Contact</button>
+        </nav>
+    </header>
+
+    <!-- SECTION SERVICES -->
+    <section id="services" class="hidden">
+        <h2>Nos Services</h2>
+        <div class="services">
+            <div class="service-card">
+                <h3>Plaquiste</h3>
+                <p>Pose de cloisons, plafonds et finitions précises pour un intérieur propre et moderne.</p>
+                <a href="#contact" class="btn">Demander un devis</a>
+            </div>
+            <div class="service-card">
+                <h3>Enduisage</h3>
+                <p>Enduits soignés pour murs et plafonds, sans traces ni irrégularités.</p>
+                <a href="#contact" class="btn">Contactez‑nous</a>
+            </div>
+            <div class="service-card">
+                <h3>Rénovation intérieure</h3>
+                <p>Travaux complets pour moderniser votre intérieur avec qualité et professionnalisme.</p>
+                <a href="#contact" class="btn">Plus d’infos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section id="about" class="hidden">
+        <h2>À Propos</h2>
+        <p>
+            G‑D Renov est spécialisé dans les travaux de plaquisterie et enduisage.  
+            Le plaquiste est un artisan du bâtiment expert dans la pose de cloisons, faux plafonds et finitions intérieures pour des espaces propres, fonctionnels et esthétiques.
+        </p>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="hidden">
+        <h2>Contactez‑nous</h2>
+        <form id="contactForm">
+            <input type="text" name="Nom" placeholder="Nom complet" required>
+            <input type="email" name="Email" placeholder="Email" required>
+            <textarea name="Message" rows="5" placeholder="Votre message" required></textarea>
+            <button type="submit">Envoyer</button>
+            <div class="confirmation" id="confirmationMessage">Merci, votre message a été envoyé !</div>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2026 G‑D Renov – Tous droits réservés
+    </footer>
+
+    <!-- EMAILJS SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        // Initialisation EmailJS avec Public Key
+        (function(){
+            emailjs.init("P99_KK2go9bdA1rbl");
+        })();
+
+        // Fonction pour afficher la section
+        function showSection(id){
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+        window.onload = () => showSection('services');
+
+        // Envoi du formulaire avec EmailJS
+        const form = document.getElementById('contactForm');
+        const confirmation = document.getElementById('confirmationMessage');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            const formData = {
+                nom: this.Nom.value,
+                email: this.Email.value,
+                message: this.Message.value
+            };
+
+            // 1️⃣ Email à l'entreprise
+            emailjs.send("service_kxsq3mv","template_ag42nza", formData)
+            .then(() => {
+
+                // 2️⃣ Email de confirmation à l'utilisateur
+                emailjs.send("service_kxsq3mv","template_r77cvsq", formData)
+                .then(() => {
+                    confirmation.style.display = "block";
+                    form.reset();
+                })
+                .catch(err => {
+                    alert("Erreur lors de l'envoi du mail de confirmation : " + JSON.stringify(err));
+                });
+
+            }, (err) => {
+                alert("Erreur lors de l'envoi du mail à G-D Renov : " + JSON.stringify(err));
+            });
+        });
+    </script>
+
+</body>
+</html>
